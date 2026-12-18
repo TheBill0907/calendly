@@ -1,0 +1,299 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.timeline {
+  @include section-spacing;
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    max-width: $heading-max-width;
+    margin: 0 auto $space-12;
+    text-align: center;
+  }
+
+  &__overline {
+    @include type-overline;
+    display: inline-block;
+    color: $color-cobalt;
+    margin-bottom: $space-4;
+  }
+
+  &__title {
+    @include type-h1;
+    color: $text-primary;
+    margin-bottom: $space-4;
+  }
+
+  &__subtitle {
+    font-size: $text-body-lg;
+    color: $text-secondary;
+    max-width: $subhead-max-width;
+    margin: 0 auto $space-6;
+    line-height: 1.5;
+
+    @include mobile {
+      font-size: $text-body-md;
+    }
+  }
+
+  &__cta {
+    @include button-primary;
+    display: inline-flex;
+  }
+
+  /* Horizontal 4-Card Accordion */
+  &__deck {
+    display: flex;
+    gap: $space-4;
+    min-height: 450px;
+
+    @include tablet {
+      flex-direction: column;
+      min-height: auto;
+    }
+  }
+
+  &__card {
+    border-radius: $radius-2xl;
+    padding: $space-6;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: flex $transition-slow, background-color $transition-base, box-shadow $transition-base;
+    border: 1px solid rgba($color-midnight, 0.06);
+    overflow: hidden;
+
+    &--blue {
+      background: linear-gradient(155deg, $color-cloud 0%, $color-rain 48%, #d6e9ff 100%);
+    }
+
+    &--sunbeam {
+      background: linear-gradient(155deg, #fffaf2 0%, $color-sunbeam 55%, #ffe6c4 100%);
+    }
+
+    &--lilac {
+      background: linear-gradient(155deg, #faf8fe 0%, $color-lavender 55%, #e1d4fc 100%);
+    }
+
+    &--jade {
+      background: linear-gradient(155deg, #f3fcfb 0%, #dcf7f5 55%, $color-seafoam 100%);
+    }
+
+    &--resting {
+      flex: 1 1 0;
+      background: $color-linen;
+
+      &:hover {
+        background: $color-smoke;
+        box-shadow: $shadow-sm;
+      }
+
+      @include tablet {
+        flex: none;
+      }
+    }
+
+    &--active {
+      flex: 2.6 1 0;
+      box-shadow: $shadow-md;
+
+      @include tablet {
+        flex: none;
+      }
+    }
+
+    @include mobile {
+      padding: $space-5;
+      border-radius: $radius-xl;
+    }
+  }
+
+  &__card-trigger {
+    @include button-reset;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__card-top {
+    display: flex;
+    align-items: baseline;
+    gap: $space-2;
+  }
+
+  &__card-step {
+    font-size: $text-body-xs;
+    font-weight: 600;
+    color: $text-secondary;
+  }
+
+  &__card-title {
+    font-family: $font-sans-display;
+    font-size: $text-h4;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__resting-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: $space-8;
+    min-height: 290px;
+
+    @include tablet {
+      min-height: auto;
+      gap: $space-4;
+    }
+  }
+
+  &__resting-text {
+    font-size: $text-body-sm;
+    color: $text-secondary;
+    line-height: 1.45;
+  }
+
+  &__resting-mini {
+    background-color: $color-white;
+    border-radius: $radius-md;
+    padding: $space-4;
+    border: 1px solid $border-subtle;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__mini-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 6px;
+    background-color: $color-sky;
+  }
+
+  &__mini-bar {
+    height: 8px;
+    width: 82%;
+    border-radius: 4px;
+    background-color: $color-ash;
+
+    &--short {
+      height: 8px;
+      width: 54%;
+      border-radius: 4px;
+      background-color: $color-smoke;
+    }
+  }
+
+  /* Active Expanded Layout */
+  &__active-body {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: $space-6;
+    align-items: end;
+    margin-top: $space-4;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__active-text {
+    font-size: $text-body-md;
+    color: $text-primary;
+    line-height: 1.5;
+    margin-bottom: $space-5;
+  }
+
+  &__steps {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    position: relative;
+  }
+
+  &__step-item {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    font-size: $text-body-sm;
+    font-weight: 500;
+    color: $text-primary;
+  }
+
+  &__step-icon {
+    @include flex-center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-btn-sm;
+    background-color: $color-white;
+    box-shadow: $shadow-xs;
+  }
+
+  &__step-text {
+    line-height: 1.35;
+  }
+
+  &__preview-box {
+    background-color: $color-white;
+    border-radius: $radius-lg;
+    padding: $space-5;
+    box-shadow: $shadow-md;
+    border: 1px solid rgba($color-midnight, 0.06);
+  }
+
+  &__preview-top {
+    margin-bottom: $space-3;
+  }
+
+  &__preview-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: $radius-pill;
+    background-color: $color-rain;
+    color: $color-cobalt;
+  }
+
+  &__preview-title {
+    font-family: $font-sans-display;
+    font-size: $text-body-md;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 4px;
+  }
+
+  &__preview-meta {
+    font-size: $text-body-xs;
+    color: $text-secondary;
+    margin-bottom: $space-4;
+  }
+
+  &__preview-chips {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__preview-chip {
+    font-size: 11px;
+    font-weight: 500;
+    color: $text-primary;
+    background-color: $color-magnolia;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-btn-sm;
+    padding: 7px 10px;
+  }
+}

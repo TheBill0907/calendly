@@ -1,0 +1,359 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.scheduling {
+  @include section-spacing;
+
+  &__container {
+    @include container;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-16;
+    align-items: start;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: $space-10;
+    }
+  }
+
+  &__badge {
+    @include product-pill($color-rain, $color-midnight);
+    margin-bottom: $space-5;
+  }
+
+  &__title {
+    @include type-h2-serif;
+    color: $text-primary;
+    margin-bottom: $space-8;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__item {
+    border-radius: $radius-lg;
+    border: 1px solid transparent;
+    transition: background-color $transition-fast, border-color $transition-fast, box-shadow $transition-fast;
+
+    &:hover {
+      background-color: $color-linen;
+    }
+
+    &--active {
+      background-color: $color-white;
+      border-color: $border-subtle;
+      box-shadow: $shadow-sm;
+
+      &:hover {
+        background-color: $color-white;
+      }
+    }
+  }
+
+  &__item-btn {
+    @include button-reset;
+    width: 100%;
+    text-align: left;
+    padding: $space-5;
+  }
+
+  &__item-head {
+    @include flex-between($space-3);
+    margin-bottom: $space-2;
+  }
+
+  &__item-title {
+    font-family: $font-sans-display;
+    font-size: $text-h6;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__item-action {
+    @include flex-center;
+    width: 32px;
+    height: 32px;
+    border-radius: $radius-pill;
+    background-color: $color-rain;
+    color: $color-cobalt;
+    flex-shrink: 0;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      background-color: $color-primary-blue;
+      color: $color-white;
+    }
+  }
+
+  &__item-desc {
+    font-size: $text-body-sm;
+    color: $text-secondary;
+    line-height: 1.5;
+  }
+
+  /* Sticky Right Frame */
+  &__right {
+    position: sticky;
+    top: calc(#{$header-height-desktop} + #{$space-8});
+
+    @include tablet {
+      position: static;
+    }
+  }
+
+  &__visual {
+    border-radius: $radius-3xl;
+    padding: $space-8;
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      radial-gradient(circle at 20% 20%, #d8ebff 0%, transparent 55%),
+      radial-gradient(circle at 85% 80%, #c1defe 0%, transparent 60%),
+      $color-rain;
+
+    @include mobile {
+      border-radius: $radius-xl;
+      padding: $space-5;
+      min-height: auto;
+    }
+  }
+
+  &__visual-card {
+    width: 100%;
+    background-color: $color-white;
+    border-radius: $radius-xl;
+    padding: $space-6;
+    box-shadow: $shadow-lg;
+    border: 1px solid rgba($color-midnight, 0.06);
+  }
+
+  &__mock-head {
+    @include flex-between($space-2);
+    margin-bottom: $space-3;
+  }
+
+  &__mock-tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: $radius-pill;
+    background-color: $color-rain;
+    color: $color-cobalt;
+  }
+
+  &__mock-sub {
+    font-size: 11px;
+    color: $text-secondary;
+  }
+
+  &__mock-title {
+    font-family: $font-sans-display;
+    font-size: $text-h5;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $space-4;
+  }
+
+  &__hours-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    margin-bottom: $space-5;
+  }
+
+  &__hours-row {
+    @include flex-between($space-3);
+    padding: 10px 12px;
+    border-radius: $radius-btn-sm;
+    background-color: $color-magnolia;
+    border: 1px solid $border-subtle;
+    font-size: $text-body-xs;
+  }
+
+  &__day-pill {
+    font-weight: 700;
+    color: $color-midnight;
+    width: 36px;
+  }
+
+  &__hours-time {
+    flex: 1;
+    color: $text-secondary;
+  }
+
+  &__toggle {
+    width: 28px;
+    height: 16px;
+    border-radius: $radius-pill;
+    background-color: $color-primary-blue;
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 2px;
+      top: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: $color-white;
+    }
+  }
+
+  &__template-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-3;
+    margin-bottom: $space-5;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__template-card {
+    padding: $space-4;
+    border-radius: $radius-md;
+    background-color: $color-magnolia;
+    border: 1px solid $border-subtle;
+    border-top-width: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      font-size: $text-body-sm;
+    }
+
+    span {
+      font-size: $text-body-xs;
+      color: $text-secondary;
+    }
+  }
+
+  &__flow-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-bottom: $space-5;
+  }
+
+  &__flow-item {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    padding: $space-3;
+    border-radius: $radius-btn-sm;
+    background-color: $color-magnolia;
+    border: 1px solid $border-subtle;
+    color: $color-cobalt;
+
+    strong {
+      display: block;
+      font-size: $text-body-xs;
+      color: $text-primary;
+    }
+
+    p {
+      font-size: $text-body-xs;
+      color: $text-secondary;
+    }
+  }
+
+  &__route-box {
+    padding: $space-4;
+    border-radius: $radius-md;
+    background-color: $color-magnolia;
+    border: 1px solid $border-subtle;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    margin-bottom: $space-5;
+  }
+
+  &__route-q {
+    font-size: $text-body-sm;
+    font-weight: 600;
+  }
+
+  &__route-arrow {
+    font-size: $text-body-xs;
+    font-weight: 600;
+    color: $color-cobalt;
+  }
+
+  &__route-match {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: $radius-btn-sm;
+    background-color: $color-rain;
+    color: $color-midnight;
+    font-size: $text-body-xs;
+    font-weight: 500;
+  }
+
+  &__chips-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    margin-bottom: $space-5;
+  }
+
+  &__anywhere-chip {
+    padding: 8px 12px;
+    border-radius: $radius-pill;
+    background-color: $color-rain;
+    color: $color-cobalt;
+    font-size: $text-body-xs;
+    font-weight: 600;
+  }
+
+  &__team-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-3;
+    margin-bottom: $space-5;
+
+    div {
+      padding: $space-4 $space-3;
+      border-radius: $radius-md;
+      background-color: $color-magnolia;
+      border: 1px solid $border-subtle;
+      text-align: center;
+    }
+
+    strong {
+      display: block;
+      font-family: $font-sans-display;
+      font-size: 1.25rem;
+      color: $text-primary;
+    }
+
+    span {
+      font-size: 11px;
+      color: $text-secondary;
+    }
+  }
+
+  &__visual-cta {
+    @include button-primary;
+    width: 100%;
+    background-color: $color-primary-blue;
+    color: $color-white;
+
+    &:hover {
+      background-color: $color-cobalt;
+    }
+  }
+}

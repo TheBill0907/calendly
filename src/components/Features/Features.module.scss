@@ -1,0 +1,252 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.features {
+  @include section-spacing;
+
+  &__container {
+    @include container;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-16;
+    align-items: center;
+
+    &--reverse {
+      .features__content {
+        order: 2;
+
+        @include tablet {
+          order: 1;
+        }
+      }
+
+      .features__visual {
+        order: 1;
+
+        @include tablet {
+          order: 2;
+        }
+      }
+    }
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: $space-8;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    margin-bottom: $space-4;
+  }
+
+  &__badge {
+    @include product-pill($color-lavender, $color-plum);
+
+    &--lilac {
+      background-color: $color-lavender;
+      color: $color-plum;
+    }
+
+    &--jade {
+      background-color: $color-seafoam;
+      color: $color-teal-dark;
+    }
+  }
+
+  &__new {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: $radius-pill;
+    background-color: $color-smoke;
+    color: $text-primary;
+  }
+
+  &__title {
+    @include type-h2-serif;
+    color: $text-primary;
+    margin-bottom: $space-8;
+  }
+
+  &__accordion {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__item {
+    border-radius: $radius-lg;
+    border: 1px solid $border-subtle;
+    background-color: $color-white;
+    transition: box-shadow $transition-fast, border-color $transition-fast;
+
+    &--open {
+      box-shadow: $shadow-sm;
+      border-color: $border-strong;
+    }
+  }
+
+  &__item-trigger {
+    @include button-reset;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-4 $space-5;
+    text-align: left;
+  }
+
+  &__ring {
+    @include flex-center;
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-pill;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid $border-subtle;
+    color: $text-secondary;
+    transition: all $transition-fast;
+
+    &--lilac.features__ring--active {
+      border-color: $color-lilac;
+      background-color: $color-lavender;
+      color: $color-plum;
+    }
+
+    &--jade.features__ring--active {
+      border-color: $color-jade;
+      background-color: $color-seafoam;
+      color: $color-teal-dark;
+    }
+  }
+
+  &__item-title {
+    flex: 1;
+    font-family: $font-sans-display;
+    font-size: $text-body-md;
+    font-weight: 600;
+    color: $text-primary;
+  }
+
+  &__item-link {
+    @include flex-center;
+    width: 28px;
+    height: 28px;
+    border-radius: $radius-pill;
+    background-color: $color-smoke;
+    color: $text-primary;
+
+    &:hover {
+      background-color: $color-midnight;
+      color: $color-white;
+    }
+  }
+
+  &__item-desc {
+    padding: 0 $space-5 $space-4 58px;
+    font-size: $text-body-sm;
+    color: $text-secondary;
+    line-height: 1.5;
+
+    @include mobile {
+      padding: 0 $space-4 $space-4 $space-4;
+    }
+  }
+
+  /* Visual Frame */
+  &__visual {
+    border-radius: $radius-3xl;
+    padding: $space-10;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--lilac {
+      background:
+        radial-gradient(circle at 25% 20%, #eae3fa 0%, transparent 58%),
+        radial-gradient(circle at 80% 80%, #d4c2ff 0%, transparent 60%),
+        $color-haze;
+    }
+
+    &--jade {
+      background:
+        radial-gradient(circle at 20% 25%, #dff8f6 0%, transparent 58%),
+        radial-gradient(circle at 82% 78%, #baf0ec 0%, transparent 60%),
+        $color-mint-bg;
+    }
+
+    @include mobile {
+      border-radius: $radius-xl;
+      padding: $space-5;
+      min-height: auto;
+    }
+  }
+
+  &__panel {
+    width: 100%;
+    background-color: $color-white;
+    border-radius: $radius-xl;
+    padding: $space-6;
+    box-shadow: $shadow-lg;
+    border: 1px solid rgba($color-midnight, 0.06);
+  }
+
+  &__panel-top {
+    @include flex-between($space-2);
+    margin-bottom: $space-4;
+    flex-wrap: wrap;
+  }
+
+  &__panel-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: $radius-pill;
+    background-color: $color-lavender;
+    color: $color-plum;
+
+    &--jade {
+      background-color: $color-seafoam;
+      color: $color-teal-dark;
+    }
+  }
+
+  &__panel-meta {
+    font-size: 11px;
+    color: $text-secondary;
+  }
+
+  &__panel-heading {
+    font-family: $font-sans-display;
+    font-size: $text-h5;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: $space-5;
+  }
+
+  &__panel-rows {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__panel-row {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding: $space-3 $space-4;
+    border-radius: $radius-btn-sm;
+    background-color: $color-magnolia;
+    border: 1px solid $border-subtle;
+    font-size: $text-body-sm;
+    color: $text-primary;
+  }
+}

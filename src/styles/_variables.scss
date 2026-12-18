@@ -1,0 +1,149 @@
+// ==========================================================================
+// Calendly Design System Tokens
+// ==========================================================================
+
+// Brand & Neutral Colors
+$color-magnolia: #fcfbf8;
+$color-midnight: #071a31;
+$color-navy: #0e396a;
+$color-linen: #f5f3ee;
+$color-smoke: #f5f5f7;
+$color-ash: #e4e6e9;
+$color-silver: #d8dce0;
+$color-steel: #5f6d77;
+$color-onyx: #0b0d0f;
+$color-white: #ffffff;
+
+// Blues & Brand Accents
+$color-cornflower: #6bb1ff;
+$color-lake: #4890e3;
+$color-cobalt: #1e5ea7;
+$color-primary-blue: #006bff;
+$color-sky: #c1defe;
+$color-rain: #edf5ff;
+$color-cloud: #f4f9ff;
+
+// Product Semantic Palettes
+// Notetaker (Lilac / Purple)
+$color-haze: #f7f4fc;
+$color-lavender: #eae3fa;
+$color-iris: #d4c2ff;
+$color-lilac: #b89ffa;
+$color-plum: #4d3589;
+
+// Payments (Teal / Jade)
+$color-mint-bg: #eefaf9;
+$color-seafoam: #baf0ec;
+$color-jade: #5ddfd7;
+$color-teal-dark: #0f5c58;
+
+// Greens & Warm Accents (Timeline & Status)
+$color-honeydew: #f2f8de;
+$color-new-leaf: #f6faea;
+$color-lime: #dbee9f;
+$color-olive: #556425;
+$color-sunbeam: #fcf1de;
+$color-peach: #ffd39d;
+$color-tangerine: #f8961f;
+$color-coffee: #5d3e20;
+
+// Semantic Surface & Text Aliases
+$bg-primary: $color-magnolia;
+$bg-secondary: $color-linen;
+$bg-card: $color-white;
+$bg-dark: $color-midnight;
+$text-primary: $color-midnight;
+$text-secondary: $color-steel;
+$text-inverse: $color-magnolia;
+$border-subtle: $color-ash;
+$border-strong: $color-silver;
+
+// Typography Families
+$font-sans-display: 'Plus Jakarta Sans', 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-serif-editorial: 'Fraunces', Georgia, 'Times New Roman', serif;
+$font-body: 'Geist', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+// Type Scale (Desktop Base)
+$text-huge: 4.5rem;      // 72px
+$text-h1: 3.75rem;       // 60px
+$text-h2: 3rem;          // 48px
+$text-h3: 2.25rem;       // 36px
+$text-h4: 1.75rem;       // 28px
+$text-h5: 1.5rem;        // 24px
+$text-h6: 1.25rem;       // 20px
+$text-body-xl: 1.25rem;  // 20px
+$text-body-lg: 1.125rem; // 18px
+$text-body-md: 1rem;     // 16px
+$text-body-sm: 0.875rem; // 14px
+$text-body-xs: 0.75rem;  // 12px
+$text-overline: 0.75rem; // 12px
+
+// Line Heights & Tracking
+$leading-display: 1.08;
+$leading-heading: 1.15;
+$leading-body: 1.45;
+$tracking-tight: -0.03em;
+$tracking-heading: -0.02em;
+$tracking-overline: 0.08em;
+
+// Spacing Scale
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-8: 32px;
+$space-10: 40px;
+$space-12: 48px;
+$space-16: 64px;
+$space-20: 80px;
+$space-24: 96px;
+$space-30: 120px;
+
+// Layout & Container Tokens
+$container-max-width: 1280px;
+$container-hero-width: 1408px;
+$heading-max-width: 680px;
+$subhead-max-width: 560px;
+
+$header-height-desktop: 68px;
+$header-height-tablet: 64px;
+$header-height-mobile: 56px;
+
+// Border Radii
+$radius-btn-sm: 8px;
+$radius-btn: 10px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+$radius-2xl: 32px;
+$radius-3xl: 40px;
+$radius-pill: 9999px;
+
+// Box Shadows
+$shadow-xs: 0 1px 2px rgba($color-midnight, 0.05);
+$shadow-sm: 0 2px 8px rgba($color-midnight, 0.06);
+$shadow-md: 0 8px 24px rgba($color-midnight, 0.08);
+$shadow-lg: 0 20px 48px rgba($color-midnight, 0.12);
+$shadow-dropdown: 0 24px 64px -12px rgba($color-midnight, 0.16), 0 0 0 1px rgba($color-midnight, 0.06);
+$shadow-modal: 0 32px 80px -16px rgba($color-midnight, 0.28);
+
+// Transitions
+$transition-fast: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+$transition-base: 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+$transition-slow: 420ms cubic-bezier(0.16, 1, 0.3, 1);
+
+// Responsive Breakpoints
+$breakpoint-mobile: 767px;
+$breakpoint-tablet: 1024px;
+$breakpoint-desktop: 1280px;
+
+// Z-Index Layers
+$z-base: 1;
+$z-sticky: 20;
+$z-header: 100;
+$z-dropdown: 110;
+$z-drawer: 120;
+$z-modal: 200;
+$z-toast: 250;

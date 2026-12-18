@@ -1,0 +1,396 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.booking {
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: $z-modal;
+    background-color: rgba($color-midnight, 0.56);
+    backdrop-filter: blur(6px);
+    @include flex-center;
+    padding: $space-4;
+    overflow-y: auto;
+  }
+
+  &__modal {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    background-color: $color-white;
+    border-radius: $radius-xl;
+    box-shadow: $shadow-modal;
+    overflow: hidden;
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+
+  &__close {
+    @include button-reset;
+    @include flex-center;
+    position: absolute;
+    top: $space-4;
+    right: $space-4;
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-pill;
+    color: $text-secondary;
+    background-color: $color-smoke;
+    z-index: 2;
+
+    &:hover {
+      background-color: $color-ash;
+      color: $text-primary;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 310px 1fr;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__sidebar {
+    background-color: $color-magnolia;
+    border-right: 1px solid $border-subtle;
+    padding: $space-6;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    @include tablet {
+      border-right: none;
+      border-bottom: 1px solid $border-subtle;
+    }
+  }
+
+  &__brand {
+    margin-bottom: $space-2;
+  }
+
+  &__host {
+    font-size: $text-body-sm;
+    font-weight: 500;
+    color: $text-secondary;
+  }
+
+  &__event-title {
+    font-family: $font-sans-display;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: $text-primary;
+    line-height: 1.2;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    font-size: $text-body-sm;
+    color: $text-secondary;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: $space-2;
+    }
+  }
+
+  &__desc {
+    font-size: $text-body-xs;
+    color: $text-secondary;
+    line-height: 1.45;
+  }
+
+  &__type-switch {
+    margin-top: $space-3;
+    padding-top: $space-4;
+    border-top: 1px solid $border-subtle;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__type-label {
+    @include type-overline;
+    color: $text-secondary;
+    margin-bottom: $space-1;
+  }
+
+  &__type-btn {
+    @include button-reset;
+    @include flex-between($space-2);
+    padding: 9px 12px;
+    border-radius: $radius-btn-sm;
+    border: 1px solid $border-subtle;
+    background-color: $color-white;
+    font-size: $text-body-xs;
+    font-weight: 500;
+    text-align: left;
+    transition: all $transition-fast;
+
+    &:hover {
+      border-color: $color-primary-blue;
+    }
+
+    &--active {
+      border-color: $color-primary-blue;
+      background-color: $color-rain;
+      color: $color-cobalt;
+      font-weight: 600;
+    }
+  }
+
+  &__type-price {
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  &__main {
+    padding: $space-8 $space-8 $space-6;
+
+    @include mobile {
+      padding: $space-6 $space-4;
+    }
+  }
+
+  &__step-header {
+    @include flex-between($space-3);
+    margin-bottom: $space-5;
+    padding-right: $space-8;
+    flex-wrap: wrap;
+  }
+
+  &__step-title {
+    font-family: $font-sans-display;
+    font-size: $text-h6;
+    font-weight: 600;
+  }
+
+  &__tz {
+    border: 1px solid $border-subtle;
+    border-radius: $radius-btn-sm;
+    padding: 6px 10px;
+    font-size: $text-body-xs;
+    color: $text-primary;
+    background-color: $color-white;
+  }
+
+  &__picker {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: $space-6;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__month {
+    font-weight: 600;
+    margin-bottom: $space-3;
+  }
+
+  &__weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: $text-secondary;
+    margin-bottom: $space-2;
+  }
+
+  &__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  &__day {
+    @include button-reset;
+    height: 38px;
+    border-radius: $radius-pill;
+    font-size: $text-body-sm;
+    color: $color-silver;
+
+    &--avail {
+      background-color: $color-rain;
+      color: $color-cobalt;
+      font-weight: 600;
+
+      &:hover {
+        background-color: $color-sky;
+      }
+    }
+
+    &--selected {
+      background-color: $color-primary-blue;
+      color: $color-white;
+    }
+  }
+
+  &__slots-title {
+    font-size: $text-body-sm;
+    font-weight: 600;
+    margin-bottom: $space-3;
+  }
+
+  &__slots-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    margin-bottom: $space-4;
+  }
+
+  &__slot {
+    @include button-reset;
+    padding: 10px 14px;
+    border-radius: $radius-btn-sm;
+    border: 1.5px solid $color-sky;
+    color: $color-cobalt;
+    font-size: $text-body-sm;
+    font-weight: 600;
+    transition: all $transition-fast;
+
+    &:hover {
+      border-color: $color-primary-blue;
+    }
+
+    &--active {
+      background-color: $color-midnight;
+      border-color: $color-midnight;
+      color: $color-white;
+    }
+  }
+
+  &__next-btn,
+  &__submit-btn,
+  &__done-btn {
+    @include button-primary;
+    width: 100%;
+    background-color: $color-primary-blue;
+    color: $color-white;
+
+    &:hover {
+      background-color: $color-cobalt;
+    }
+  }
+
+  &__back-btn {
+    @include button-reset;
+    font-size: $text-body-xs;
+    font-weight: 600;
+    color: $color-primary-blue;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $space-4;
+  }
+
+  &__summary {
+    padding: $space-3 $space-4;
+    border-radius: $radius-btn-sm;
+    background-color: $color-rain;
+    color: $color-midnight;
+    font-size: $text-body-xs;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: $text-body-sm;
+    font-weight: 500;
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: $radius-btn-sm;
+      border: 1px solid $border-strong;
+      font-size: $text-body-sm;
+      color: $text-primary;
+
+      &:focus {
+        outline: 2px solid $color-primary-blue;
+        border-color: transparent;
+      }
+    }
+  }
+
+  &__error {
+    font-size: $text-body-xs;
+    color: #c5221f;
+    font-weight: 500;
+  }
+
+  &__confirmed {
+    text-align: center;
+    padding: $space-4 0;
+  }
+
+  &__confirmed-badge {
+    @include flex-center;
+    width: 48px;
+    height: 48px;
+    border-radius: $radius-pill;
+    background-color: #e6f6ee;
+    color: #137333;
+    margin: 0 auto $space-3;
+  }
+
+  &__confirmed-title {
+    font-family: $font-sans-display;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: $space-2;
+  }
+
+  &__confirmed-sub {
+    font-size: $text-body-sm;
+    color: $text-secondary;
+    margin-bottom: $space-5;
+  }
+
+  &__confirmed-card {
+    text-align: left;
+    padding: $space-5;
+    border-radius: $radius-md;
+    border: 1px solid $border-subtle;
+    background-color: $color-magnolia;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: $text-body-sm;
+    color: $text-secondary;
+    margin-bottom: $space-5;
+  }
+
+  &__confirmed-name {
+    font-weight: 600;
+    font-size: $text-body-md;
+    color: $text-primary;
+    margin-bottom: 4px;
+  }
+
+  &__confirmed-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-3;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__reschedule-btn {
+    @include button-secondary;
+    width: 100%;
+  }
+}

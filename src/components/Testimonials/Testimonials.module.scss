@@ -1,0 +1,261 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.testimonials {
+  padding: $space-8 $space-6;
+
+  @include tablet {
+    padding: $space-6 $space-4;
+  }
+
+  @include mobile {
+    padding: $space-4 $space-2;
+  }
+
+  &__surface {
+    max-width: 1408px;
+    margin: 0 auto;
+    border-radius: $radius-2xl;
+    padding: $space-20 $space-8;
+    background:
+      radial-gradient(65% 70% at 88% 15%, rgba($color-cornflower, 0.22) 0%, transparent 60%),
+      radial-gradient(50% 60% at 15% 85%, rgba($color-lilac, 0.14) 0%, transparent 60%),
+      $color-midnight;
+    color: $color-magnolia;
+
+    @include tablet {
+      padding: $space-16 $space-6;
+    }
+
+    @include mobile {
+      padding: $space-10 $space-4;
+      border-radius: $radius-xl;
+    }
+  }
+
+  &__container {
+    @include container;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  &__header {
+    @include flex-between($space-4);
+    align-items: flex-end;
+    margin-bottom: $space-10;
+    flex-wrap: wrap;
+  }
+
+  &__overline {
+    @include type-overline;
+    display: inline-block;
+    color: $color-cornflower;
+    margin-bottom: $space-3;
+  }
+
+  &__title {
+    @include type-h1;
+    color: $color-white;
+  }
+
+  &__controls {
+    display: flex;
+    gap: $space-2;
+  }
+
+  &__nav-btn {
+    @include button-reset;
+    @include flex-center;
+    width: 42px;
+    height: 42px;
+    border-radius: $radius-pill;
+    border: 1px solid rgba($color-white, 0.22);
+    color: $color-white;
+    transition: background-color $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      background-color: rgba($color-white, 0.12);
+      border-color: rgba($color-white, 0.4);
+    }
+  }
+
+  &__card {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: $space-8;
+    background-color: rgba($color-white, 0.05);
+    border: 1px solid rgba($color-white, 0.12);
+    border-radius: $radius-2xl;
+    padding: $space-10;
+    margin-bottom: $space-6;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      padding: $space-6;
+    }
+  }
+
+  &__card-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: $space-5;
+  }
+
+  &__tag {
+    display: inline-flex;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: $radius-pill;
+    background-color: rgba($color-white, 0.1);
+    color: $color-sky;
+    font-size: $text-body-xs;
+    font-weight: 500;
+  }
+
+  &__stat {
+    font-family: $font-sans-display;
+    font-size: $text-h3;
+    font-weight: 600;
+    line-height: 1.15;
+    color: $color-white;
+
+    @include mobile {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__quote {
+    margin: 0;
+    font-family: $font-serif-editorial;
+    font-size: $text-h5;
+    line-height: 1.4;
+    color: rgba($color-white, 0.92);
+
+    @include mobile {
+      font-size: $text-body-lg;
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    padding-top: $space-2;
+  }
+
+  &__avatar {
+    @include flex-center;
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-pill;
+    color: $color-midnight;
+    font-weight: 700;
+    font-size: $text-body-sm;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-weight: 600;
+    font-size: $text-body-md;
+    color: $color-white;
+  }
+
+  &__role {
+    font-size: $text-body-xs;
+    color: rgba($color-white, 0.72);
+  }
+
+  &__portrait {
+    border-radius: $radius-xl;
+    padding: $space-6;
+    border: 1px solid rgba($color-white, 0.12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 290px;
+  }
+
+  &__portrait-badge {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: $radius-pill;
+    background-color: rgba($color-white, 0.12);
+    font-size: 11px;
+    font-weight: 600;
+    color: $color-white;
+  }
+
+  &__portrait-figure {
+    @include flex-center($space-4);
+    flex-direction: column;
+    margin: auto 0;
+    text-align: center;
+  }
+
+  &__portrait-circle {
+    @include flex-center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 3px solid $color-cornflower;
+    background-color: rgba($color-white, 0.08);
+    font-family: $font-sans-display;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $color-white;
+  }
+
+  &__portrait-metric {
+    font-size: $text-body-sm;
+    font-weight: 500;
+    color: rgba($color-white, 0.85);
+  }
+
+  &__tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: $space-3;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__tab {
+    @include button-reset;
+    padding: $space-4;
+    border-radius: $radius-md;
+    text-align: left;
+    background-color: rgba($color-white, 0.04);
+    border: 1px solid rgba($color-white, 0.1);
+    transition: background-color $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      background-color: rgba($color-white, 0.1);
+    }
+
+    &--active {
+      background-color: rgba($color-white, 0.14);
+      border-color: $color-cornflower;
+    }
+  }
+
+  &__tab-company {
+    display: block;
+    font-size: $text-body-sm;
+    font-weight: 600;
+    color: $color-white;
+    margin-bottom: 4px;
+  }
+
+  &__tab-stat {
+    display: block;
+    font-size: $text-body-xs;
+    color: rgba($color-white, 0.72);
+  }
+}

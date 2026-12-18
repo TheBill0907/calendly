@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none">
+  <defs>
+    <linearGradient id="bgMesh" x1="0" y1="0" x2="320" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E5EA7" />
+      <stop offset="0.55" stop-color="#6BB1FF" />
+      <stop offset="1" stop-color="#D4C2FF" />
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" rx="20" fill="url(#bgMesh)" />
+  <rect x="28" y="28" width="264" height="124" rx="14" fill="#FCFBF8" />
+  <circle cx="58" cy="58" r="12" fill="#C1DEFE" />
+  <rect x="82" y="48" width="120" height="10" rx="5" fill="#071A31" />
+  <rect x="82" y="64" width="84" height="8" rx="4" fill="#D8DCE0" />
+  <rect x="46" y="92" width="108" height="36" rx="8" fill="#EDF5FF" />
+  <rect x="166" y="92" width="108" height="36" rx="8" fill="#006BFF" />
+</svg>

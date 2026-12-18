@@ -1,0 +1,224 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+  padding: $space-4 $space-6 $space-6;
+
+  @include tablet {
+    padding: $space-4 $space-4 $space-4;
+  }
+
+  @include mobile {
+    padding: $space-3 $space-2 $space-3;
+  }
+
+  &__card {
+    max-width: 1408px;
+    margin: 0 auto;
+    border-radius: $radius-2xl;
+    background-color: $color-midnight;
+    color: $color-magnolia;
+    padding: $space-16 $space-12 $space-10;
+
+    @include tablet {
+      padding: $space-12 $space-6 $space-8;
+    }
+
+    @include mobile {
+      padding: $space-8 $space-4 $space-6;
+      border-radius: $radius-xl;
+    }
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 0.9fr 1.6fr;
+    gap: $space-12;
+    padding-bottom: $space-12;
+    border-bottom: 1px solid rgba($color-white, 0.12);
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: $space-10;
+    }
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: $space-10;
+  }
+
+  &__tagline {
+    font-family: $font-sans-display;
+    font-size: $text-h2;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: $color-white;
+
+    @include mobile {
+      font-size: $text-h3;
+    }
+  }
+
+  &__logo {
+    align-self: flex-start;
+  }
+
+  &__columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $space-8;
+
+    @include mobile {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-6;
+    }
+  }
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: $space-8;
+  }
+
+  &__group-title {
+    font-size: $text-body-xs;
+    font-weight: 600;
+    color: rgba($color-white, 0.55);
+    margin-bottom: $space-3;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+  }
+
+  &__link {
+    @include button-reset;
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $text-body-sm;
+    color: rgba($color-white, 0.9);
+    text-align: left;
+    padding: 2px 0;
+    transition: color $transition-fast;
+
+    &:hover {
+      color: $color-cornflower;
+    }
+  }
+
+  &__hiring-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: $radius-pill;
+    background-color: rgba($color-cornflower, 0.2);
+    color: $color-sky;
+  }
+
+  /* Downloads & Social */
+  &__utilities {
+    @include flex-between($space-6);
+    padding: $space-8 0;
+    border-bottom: 1px solid rgba($color-white, 0.12);
+    flex-wrap: wrap;
+  }
+
+  &__util-block {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  &__util-label {
+    font-size: $text-body-xs;
+    font-weight: 600;
+    color: rgba($color-white, 0.6);
+  }
+
+  &__icon-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__util-tile {
+    @include button-reset;
+    @include flex-center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background-color: rgba($color-white, 0.08);
+    border: 1px solid rgba($color-white, 0.1);
+    color: $color-white;
+    font-size: 11px;
+    font-weight: 700;
+    transition: background-color $transition-fast, transform $transition-fast;
+
+    &:hover {
+      background-color: rgba($color-white, 0.18);
+      transform: translateY(-2px);
+    }
+  }
+
+  /* Bottom Legal Bar */
+  &__bottom {
+    @include flex-between($space-4);
+    padding-top: $space-6;
+    flex-wrap: wrap;
+    font-size: $text-body-xs;
+    color: rgba($color-white, 0.65);
+  }
+
+  &__lang {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: $radius-btn-sm;
+    background-color: rgba($color-white, 0.08);
+    color: $color-white;
+
+    select {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: $color-white;
+      font-size: $text-body-xs;
+      font-weight: 500;
+      cursor: pointer;
+      padding-right: 4px;
+
+      option {
+        color: $color-midnight;
+      }
+    }
+  }
+
+  &__legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-4;
+
+    button {
+      @include button-reset;
+      font-size: $text-body-xs;
+      color: rgba($color-white, 0.72);
+
+      &:hover {
+        color: $color-white;
+      }
+    }
+  }
+
+  &__copy {
+    font-size: $text-body-xs;
+  }
+}

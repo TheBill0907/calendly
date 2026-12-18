@@ -1,0 +1,131 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.cta {
+  @include section-spacing;
+
+  &__container {
+    @include container;
+  }
+
+  &__header {
+    max-width: $heading-max-width;
+    margin: 0 auto $space-12;
+    text-align: center;
+  }
+
+  &__overline {
+    @include type-overline;
+    display: inline-block;
+    color: $color-cobalt;
+    margin-bottom: $space-4;
+  }
+
+  &__title {
+    @include type-h1;
+    color: $text-primary;
+    margin-bottom: $space-4;
+  }
+
+  &__subtitle {
+    font-size: $text-body-lg;
+    color: $text-secondary;
+    max-width: $subhead-max-width;
+    margin: 0 auto $space-6;
+    line-height: 1.5;
+
+    @include mobile {
+      font-size: $text-body-md;
+    }
+  }
+
+  &__button {
+    @include button-primary;
+    display: inline-flex;
+  }
+
+  &__marquee {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $space-5;
+
+    @include tablet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    border-radius: $radius-2xl;
+    padding: $space-6;
+    min-height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    border: 1px solid rgba($color-midnight, 0.06);
+    transition: transform $transition-base, box-shadow $transition-base;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: $shadow-lg;
+    }
+  }
+
+  &__card-tags {
+    display: flex;
+    justify-content: space-between;
+    gap: $space-2;
+    flex-wrap: wrap;
+  }
+
+  &__card-pill {
+    padding: 4px 11px;
+    border-radius: $radius-pill;
+    background-color: rgba($color-white, 0.78);
+    color: $color-midnight;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  &__card-mockup {
+    background-color: $color-white;
+    border-radius: $radius-lg;
+    padding: $space-5;
+    box-shadow: $shadow-md;
+  }
+
+  &__card-product {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: $color-cobalt;
+    margin-bottom: $space-2;
+  }
+
+  &__card-title {
+    font-family: $font-sans-display;
+    font-size: $text-body-md;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 4px;
+  }
+
+  &__card-detail {
+    font-size: $text-body-xs;
+    color: $text-secondary;
+    margin-bottom: $space-2;
+  }
+
+  &__card-sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: $color-midnight;
+    background-color: $color-magnolia;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+}
